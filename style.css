@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: grid;
+    height: 100vh;
+    place-items: center;
+    background: #dde1e7; /* Cor de fundo suave */
+}
+
+.check-box {
+    height: 80px;
+    width: 270px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+
+/* Estilização do trilho do Switch */
+input[type="checkbox"] {
+    position: relative;
+    height: 40px;
+    width: 90px;
+    -webkit-appearance: none;
+    appearance: none; /* Adicionado para compatibilidade moderna padronizada */
+    background: #e6e6e6;
+    outline: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.2);
+    transition: background 0.4s;
+}
+
+/* Ajustado para uma cor que mantém o contraste do switch ativo */
+input[type="checkbox"]:checked {
+    background: #3498db;
+}
+
+/* O círculo (botão) do Switch */
+input[type="checkbox"]::before {
+    content: '';
+    position: absolute;
+    /* CORREÇÃO: Definindo tamanhos fixos simétricos e centralizando com 'top' */
+    height: 32px;
+    width: 32px;
+    top: 4px;
+    left: 4px;
+    background: linear-gradient(#fff, #f2f2f2);
+    border-radius: 50%;
+    transition: all 0.4s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+/* Movimento exato do círculo ao clicar */
+input[type="checkbox"]:checked::before {
+    /* CORREÇÃO: Nova posição baseada na remoção do scale anterior */
+    left: 54px; 
+}
+
+/* Estilo do texto dinâmico via CSS */
+.text::before {
+    content: 'Disabled';
+    font-size: 25px;
+    font-weight: 500;
+    color: #bfbfbf;
+    transition: all 0.4s ease;
+}
+
+/* Mudança de texto e cor quando o checkbox está marcado */
+input[type="checkbox"]:checked ~ .text::before {
+    content: 'Enabled';
+    color: #3498db;
+    font-size: 25px; /* Mantido o tamanho estável para o container não tremer */
+}
+
+.text {
+    cursor: pointer;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+}
